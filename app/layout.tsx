@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import localFont from "next/font/local";
 import Container from "@/components/Container";
+import ProviderStore from "@/components/Provider";
 
 export const metadata: Metadata = {
   title: "YKD store",
@@ -17,8 +18,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fa" dir="rtl" className={myFont.className}>
       <body>
-        <Header />
-        <Container>{children}</Container>
+        <ProviderStore>
+          <Header />
+          <Container>{children}</Container>
+        </ProviderStore>
       </body>
     </html>
   );

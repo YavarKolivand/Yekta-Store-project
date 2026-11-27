@@ -8,6 +8,7 @@ interface ProductType {
   price: number;
   category: string;
   image: string;
+  qty: number
 }
 
 type ParamsType = {
@@ -17,7 +18,7 @@ type ParamsType = {
 };
 
 const getSingleProduct = async (id: string): Promise<ProductType> => {
-  const res = await fetch(`https://fakestoreapi.com/products/${id}`, {
+  const res = await fetch(`http://localhost:3001/products/${id}`, {
     method: "GET",
     headers: {
       "Content-Type": "application/json",
@@ -66,7 +67,7 @@ async function SingleProduct({ params }: ParamsType) {
               قیمت محصول:{" "}
               <span>{product.price.toLocaleString("fa-IR")} هزار تومان</span>
             </p>
-            <Button buttonText="افزودن به سبد خرید" />
+            <Button buttonText="افزودن به سبد خرید" onclick={product} />
           </div>
         </div>
       </section>
