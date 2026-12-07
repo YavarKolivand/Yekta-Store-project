@@ -3,20 +3,11 @@
 import { FiTruck } from "react-icons/fi";
 import { useAppSelector } from "@/redux/hooks";
 
-import EmptyCart from "@/components/EmptyCart";
-import CartItem from "@/components/CartItem";
-import DiscountBox from "@/components/DiscountBox";
-
-/* ───────────── ثابت‌ها و فرمت‌کننده‌ها (فقط یک بار ساخته می‌شوند) ───────────── */
+import EmptyCart from "@/components/cartComponents/EmptyCart";
+import CartItem from "@/components/cartComponents/CartItem";
+import DiscountBox from "@/components/cartComponents/DiscountBox";
 
 const CURRENCY = " تومان";
-
-// کدهای تخفیف نمونه (درصدی). در پروژه‌ی واقعی اعتبارسنجی را از سرور انجام دهید.
-const DISCOUNT_CODES: Record<string, number> = {
-  SKY10: 10,
-  SKY20: 20,
-  WELCOME5: 5,
-};
 
 const numberFmt = new Intl.NumberFormat("fa-IR");
 const moneyFmt = new Intl.NumberFormat("fa-IR", {
@@ -54,10 +45,17 @@ const faMoney = (n: number) => moneyFmt.format(n);
 //   );
 // });
 
-/* ───────────── کامپوننت اصلی ───────────── */
 
 function ShoppingCart() {
   const { cart } = useAppSelector((state) => state.cart);
+  const { percentage } = useAppSelector((state) => state.discounts);
+
+  const discountFunction = (totalPrice: number) => {
+    const discount = (totalPrice * percentage) / 100;
+    const totalWithDiscount = totalPrice - discount;
+
+    return totalWithDiscount;
+  };
 
   if (cart.length === 0) return <EmptyCart />;
 
@@ -93,7 +91,7 @@ function ShoppingCart() {
                         return (totalValue +=
                           productValue.price * productValue.qty);
                       }, 0),
-                    )}{" "}
+                    )}
                     {CURRENCY}
                   </span>
                 </div>
@@ -107,22 +105,61 @@ function ShoppingCart() {
 
                 <div className="my-1 border-t border-dashed border-slate-200" />
 
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-slate-800">
-                    مبلغ قابل پرداخت
-                  </span>
-                  <span className="text-lg font-extrabold text-slate-900">
-                    {faMoney(
-                      cart.reduce((totalValue, productValue) => {
-                        return (totalValue +=
-                          productValue.price * productValue.qty);
-                      }, 0),
-                    )}{" "}
-                    <span className="text-xs font-medium text-slate-500">
+                {percentage === 0 ? (
+                  <div className="flex items-center justify-between">
+                    <span className="font-bold text-slate-800">
+                      مبلغ قابل پرداخت
+                    </span>
+                    <span className="text-lg font-extrabold text-slate-900">
+                      {faMoney(
+                        cart.reduce((totalValue, productValue) => {
+                          return (totalValue +=
+                            productValue.price * productValue.qty);
+                        }, 0),
+                      )}
+                      <span className="text-xs font-medium text-slate-500">
+                        {CURRENCY}
+                      </span>
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex flex-col">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-amber-400">
+                        مبلغ قابل پرداخت با تخفیف {percentage}%
+                      </span>
+                      <span className="text-lg font-extrabold text-slate-900">
+                        {faMoney(
+                          discountFunction(
+                            cart.reduce((totalValue, productValue) => {
+                              return (totalValue +=
+                                productValue.price * productValue.qty);
+                            }, 0),
+                          ),
+                        )}
+                        <span className="text-xs font-medium text-slate-500">
+                          {CURRENCY}
+                        </span>
+                      </span>
+                    </div>
+                    <span className="font-semibold text-green-800 text-xs mt-2">
+                      سود شما از خرید:{" "}
+                      {faMoney(
+                        cart.reduce((totalValue, productValue) => {
+                          return (totalValue +=
+                            productValue.price * productValue.qty);
+                        }, 0) -
+                          discountFunction(
+                            cart.reduce((totalValue, productValue) => {
+                              return (totalValue +=
+                                productValue.price * productValue.qty);
+                            }, 0),
+                          ),
+                      )}
                       {CURRENCY}
                     </span>
-                  </span>
-                </div>
+                  </div>
+                )}
               </div>
 
               <div className="px-5 pb-5">
@@ -146,15 +183,29 @@ function ShoppingCart() {
           <div>
             <div className="text-[11px] text-slate-500">مبلغ قابل پرداخت</div>
             <div className="text-base font-extrabold text-slate-900">
-              <span className="text-xs font-medium">
-                {faMoney(
-                  cart.reduce((totalValue, productValue) => {
-                    return (totalValue +=
-                      productValue.price * productValue.qty);
-                  }, 0),
-                )}
-                {CURRENCY}
-              </span>
+              {percentage === 0 ? (
+                <span className="text-xs font-medium">
+                  {faMoney(
+                    cart.reduce((totalValue, productValue) => {
+                      return (totalValue +=
+                        productValue.price * productValue.qty);
+                    }, 0),
+                  )}
+                  {CURRENCY}
+                </span>
+              ) : (
+                <span className="text-xs font-medium">
+                  {faMoney(
+                    discountFunction(
+                      cart.reduce((totalValue, productValue) => {
+                        return (totalValue +=
+                          productValue.price * productValue.qty);
+                      }, 0),
+                    ),
+                  )}
+                  {CURRENCY}
+                </span>
+              )}
             </div>
           </div>
           <button className="rounded-xl bg-sky-500 px-6 py-3 text-sm font-bold text-white">

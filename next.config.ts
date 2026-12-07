@@ -36,6 +36,18 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'nazdikeh.com',
       },
+      {
+        protocol: 'https',
+        hostname: 'technojonob.ir',
+      },
+      {
+        protocol: 'https',
+        hostname: 'janebi.com',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.samsungchi.com',
+      },
     ],
   },
   experimental: {

@@ -1,32 +1,35 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "@/redux/store";
+import type { PaginationType } from "@/types/productTypes";
 
-export interface Product {
-  id: number;
-  title: string;
-  price: number;
-  description: string;
-  category: string;
-  image: string;
-  qty: number
+interface ProductsFetchParams {
+  page: number;
+  perPage: number;
 }
 
 export interface ProductState {
-  value: Product[];
+  value: PaginationType | null;
   loading: boolean;
   error: string | null;
 }
 
 const initialState: ProductState = {
-  value: [],
+  value: null,
   loading: false,
   error: null,
 };
 
-export const productsFetch = createAsyncThunk<Product[]>(
+export const productsFetch = createAsyncThunk<
+  PaginationType,
+  ProductsFetchParams
+>(
   "products/productsFetch",
-  async () => {
-    const res = await fetch("http://localhost:3001/products");
+  async ({ page, perPage }) => {
+    const res = await fetch(
+      `http://localhost:3001/products?_page=${page}&_per_page=${perPage}`,{
+        cache:"no-store"
+      }
+    );
 
     if (!res.ok) {
       throw new Error("Failed to fetch products!");
@@ -50,15 +53,17 @@ export const productSlice = createSlice({
       })
       .addCase(productsFetch.fulfilled, (state, action) => {
         state.loading = false;
-        state.value = action.payload; 
+        state.value = action.payload;
       })
       .addCase(productsFetch.rejected, (state, action) => {
         state.loading = false;
-        state.error = action.error.message ?? "Something went wrong";
+        state.error =
+          action.error.message ?? "خطا در دریافت اطلاعات محصولات!!";
       });
   },
 });
 
-export const selectProducts = (state: RootState) => state.products.value;
+export const selectProducts = (state: RootState) =>
+  state.products.value;
 
 export default productSlice.reducer;

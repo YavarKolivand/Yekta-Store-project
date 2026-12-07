@@ -1,21 +1,13 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import type { RootState } from "@/redux/store";
-
-export interface Product {
-  id: number;
-  title: string;
-  price: number;
-  description: string;
-  category: string;
-  image: string;
-  qty: number;
-}
+import { ProductType } from "@/types/productTypes";
+import { toast } from "react-toastify";
 
 export interface CartState {
-  cart: Product[];
+  cart: ProductType[];
 }
 
-const saveCart = (cart:  Product[]) => {
+const saveCart = (cart:  ProductType[]) => {
   localStorage.setItem("cart", JSON.stringify(cart));
 };
 
@@ -33,7 +25,7 @@ export const cartSlice = createSlice({
 
   initialState,
   reducers: {
-    addToCart: (state, action: PayloadAction<Omit<Product, "qty">>) => {
+    addToCart: (state, action: PayloadAction<Omit<ProductType, "qty">>) => {
       const product = action.payload;
       const existing = state.cart.find((item) => item.id === product.id);
 
@@ -43,6 +35,7 @@ export const cartSlice = createSlice({
         state.cart.push({ ...product, qty: 1 });
       }
       saveCart(state.cart)
+      toast.success("محصول به سبد خرید اضافه شد")
     },
 
     increment: (state, action: PayloadAction<number>) => {
@@ -63,7 +56,8 @@ export const cartSlice = createSlice({
 
     removeProduct: (state, action: PayloadAction<number>) => {
       state.cart = state.cart.filter((item) => item.id !== action.payload);
-      saveCart(state.cart)
+      saveCart(state.cart);
+      toast.info("محصول از سبد خرید حذف شد")
     },
   },
 });

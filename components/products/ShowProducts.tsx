@@ -4,20 +4,33 @@ import { useAppDispatch, useAppSelector } from "@/redux/hooks";
 import { productsFetch } from "@/redux/productsSlice";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 
+const CURRENCY = " تومان";
+
+const moneyFmt = new Intl.NumberFormat("fa-IR", {
+  minimumFractionDigits: 3,
+  maximumFractionDigits: 3,
+});
+
+const faMoney = (n: number) => moneyFmt.format(n);
 
 function ShowProducts() {
   const products = useAppSelector((state) => state.products.value);
   const dispatch = useAppDispatch();
+  const search = useSearchParams()
+  const page = Number(search.get("_page") ?? 1);
+  const perPage = Number(search.get("_per_page") ?? 8);
+  
 
   useEffect(() => {
-    dispatch(productsFetch());
+    dispatch(productsFetch({page, perPage}));
   }, []);
 
   return (
     <>
-      {products.map((product, index) => (
+      {products?.data.map((product, index) => (
         <article key={product.id} className="flex h-full w-full max-w-xs flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
           <Link href={`/store/${product.id}`}>
             <div className="relative aspect-square w-full bg-white p-4">
@@ -38,9 +51,9 @@ function ShowProducts() {
                 {product.title}
               </h3>
               <p className="mt-auto text-base font-bold text-gray-900">
-                <span>{product.price}</span>{" "}
+                <span>{faMoney(product.price)}</span>
                 <span className="text-sm font-normal text-gray-500">
-                  هزار تومان
+                  {CURRENCY}
                 </span>
               </p>
             </div>

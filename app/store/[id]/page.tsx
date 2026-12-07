@@ -1,21 +1,7 @@
 import Button from "@/components/Button";
+import { ParamsType, ProductType } from "@/types/productTypes";
 import Image from "next/image";
 
-interface ProductType {
-  id: number;
-  title: string;
-  description: string;
-  price: number;
-  category: string;
-  image: string;
-  qty: number
-}
-
-type ParamsType = {
-  params: Promise<{
-    id: string;
-  }>;
-};
 
 const getSingleProduct = async (id: string): Promise<ProductType> => {
   const res = await fetch(`http://localhost:3001/products/${id}`, {
