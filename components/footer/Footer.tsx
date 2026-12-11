@@ -7,6 +7,7 @@ import CopyRight from "./CopyRight";
 
 const linksFooter = [
   { title: "صفحه اصلی", href: "/" },
+  { title: "داشبورد", href: "/dashboard" },
   { title: "فروشگاه", href: "/store" },
   { title: "سبد خرید", href: "/cart" },
   { title: "درباره ما", href: "/about" },
@@ -54,7 +55,7 @@ function Footer() {
             </Link>
           </div>
 
-          {/* لینک‌های کاربردی */}
+
           <div>
             <h3 className="mb-6 text-base font-bold text-white">دسترسی سریع</h3>
 

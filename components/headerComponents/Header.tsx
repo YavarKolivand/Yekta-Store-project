@@ -10,7 +10,7 @@ import { useEffect, useState } from "react";
 import AuthButtons from "../authComponents/AuthButtons";
 import MobileSidebar from "./MobileSidebar";
 import { navLinks } from "@/types/productTypes";
-
+import SearchBox from "./SearchBox";
 
 function Header() {
   const [isToggle, setIsToggle] = useState<boolean>(false);
@@ -29,7 +29,6 @@ function Header() {
 
   const closeMenu = () => setIsToggle(false);
 
-  // وقتی سایدبار باز است: قفل اسکرول، بستن با Escape و بستن در عرض بزرگ‌تر از موبایل
   useEffect(() => {
     if (!isToggle) return;
 
@@ -63,7 +62,7 @@ function Header() {
           <div className="flex items-center gap-x-8">
             <Link
               href="/"
-              className="flex gap-2 text-lg font-extrabold text-indigo-600 transition hover:text-indigo-700"
+              className="flex gap-2 text-lg font-extrabold text-sky-600 transition hover:text-sky-700"
             >
               فروشگاه یکتا
             </Link>
@@ -75,7 +74,7 @@ function Header() {
                     href={navLink.href}
                     className={`rounded-full px-4 py-1.5 text-sm transition ${
                       isActive(navLink.href)
-                        ? "bg-indigo-500/10 font-bold text-indigo-600"
+                        ? "bg-indigo-500/10 font-bold text-sky-600"
                         : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
                     }`}
                   >
@@ -86,15 +85,19 @@ function Header() {
             </ul>
           </div>
 
+          <div className="w-full min-w-0 max-w-md flex-1 px-3">
+            <SearchBox />
+          </div>
+
           <div className="flex gap-3 justify-center items-center">
             <Link
               href="/cart"
               aria-label="سبد خرید"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/5 hover:text-indigo-600"
+              className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/5 hover:text-sky-600"
             >
               <HiOutlineShoppingCart className="text-2xl" />
               {cart.length > 0 && (
-                <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-indigo-500 px-1 text-[11px] font-bold leading-5 text-white shadow-md ring-2 ring-white">
+                <span className="absolute -right-0.5 -top-0.5 flex min-w-5 items-center justify-center rounded-full bg-sky-500 px-1 text-[11px] font-bold leading-5 text-white shadow-md ring-2 ring-white">
                   {cart.length.toLocaleString("fa-IR")}
                 </span>
               )}
@@ -126,7 +129,7 @@ function Header() {
       />
 
       {/* سایدبار موبایل */}
-      <MobileSidebar IsSidebar={isToggle} setShowSideBar={setIsToggle}/>
+      <MobileSidebar IsSidebar={isToggle} setShowSideBar={setIsToggle} />
     </>
   );
 }

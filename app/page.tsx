@@ -1,7 +1,11 @@
+import HeroSection from "@/components/HeroSection";
+
 export default function Home() {
   return (
     <>
-     <div>صفحه اصلی</div>
+      <main className="mx-auto w-full max-w-7xl px-4 py-8">
+        <HeroSection />
+      </main>
     </>
   );
 }

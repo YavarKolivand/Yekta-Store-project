@@ -13,6 +13,7 @@ import { Dispatch, SetStateAction } from "react";
 import { usePathname } from "next/navigation";
 import { navLinks } from "@/types/productTypes";
 
+
 interface SideBarType {
   IsSidebar: boolean;
   setShowSideBar: Dispatch<SetStateAction<boolean>>
@@ -41,7 +42,7 @@ function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
         role="dialog"
         aria-modal="true"
         aria-label="فهرست"
-        className={`fixed left-0 top-0 z-70 flex h-dvh w-3/4 max-w-xs flex-col rounded-r-3xl bg-white/95 shadow-2xl shadow-indigo-900/20 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:hidden ${
+        className={`fixed left-0 top-0 z-70 flex h-dvh w-3/4 max-w-xs flex-col rounded-r-3xl bg-white/95 shadow-2xl shadow-sky-900/20 backdrop-blur-xl transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:hidden ${
           IsSidebar ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
@@ -49,7 +50,7 @@ function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
           <Link
             href="/"
             onClick={closeMenu}
-            className="text-xl font-extrabold text-indigo-600"
+            className="text-xl font-extrabold text-sky-600"
           >
             فروشگاه یکتا
           </Link>
@@ -88,21 +89,21 @@ function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
                     aria-current={active ? "page" : undefined}
                     className={`group relative flex items-center gap-3 rounded-2xl px-3 py-2.5 text-sm transition-all duration-300 active:scale-[0.97] ${
                       active
-                        ? "bg-linear-to-l from-indigo-500/15 to-indigo-500/5 font-bold text-indigo-600"
+                        ? "bg-linear-to-l from-sky-500/15 to-sky-500/5 font-bold text-sky-600"
                         : "text-slate-600 hover:bg-slate-900/5 hover:text-slate-900"
                     }`}
                   >
                     {/* نشانگر صفحه فعال */}
                     <span
-                      className={`absolute right-0 top-1/2 w-1 -translate-y-1/2 rounded-full bg-indigo-600 transition-all duration-300 ${
+                      className={`absolute right-0 top-1/2 w-1 -translate-y-1/2 rounded-full bg-sky-600 transition-all duration-300 ${
                         active ? "h-6 opacity-100" : "h-0 opacity-0"
                       }`}
                     />
                     <span
                       className={`flex h-10 w-10 items-center justify-center rounded-xl transition-all duration-300 ${
                         active
-                          ? "bg-indigo-600 text-white shadow-md shadow-indigo-600/30"
-                          : "bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-indigo-600"
+                          ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
+                          : "bg-slate-100 text-slate-500 group-hover:bg-white group-hover:text-sky-600"
                       }`}
                     >
                       <Icon className="text-xl" />
@@ -111,7 +112,7 @@ function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
                     <span className="flex-1">{title}</span>
 
                     {href === "/cart" && cart.length > 0 && (
-                      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-linear-to-br from-indigo-500 to-violet-500 px-1.5 text-xs font-bold text-white shadow-md shadow-indigo-500/30">
+                      <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-linear-to-br from-sky-500 to-violet-500 px-1.5 text-xs font-bold text-white shadow-md shadow-sky-500/30">
                         {cart.length.toLocaleString("fa-IR")}
                       </span>
                     )}

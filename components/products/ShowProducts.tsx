@@ -19,19 +19,29 @@ const faMoney = (n: number) => moneyFmt.format(n);
 function ShowProducts() {
   const products = useAppSelector((state) => state.products.value);
   const dispatch = useAppDispatch();
-  const search = useSearchParams()
-  const page = Number(search.get("_page") ?? 1);
-  const perPage = Number(search.get("_per_page") ?? 8);
-  
+  const searchParams = useSearchParams();
+
+  const title = searchParams.get("title:contains") || "";
+  const page = Number(searchParams.get("_page") || 1);
+  const perPage = Number(searchParams.get("_per_page") || 8);
 
   useEffect(() => {
-    dispatch(productsFetch({page, perPage}));
-  }, []);
+    dispatch(
+      productsFetch({
+        page,
+        perPage,
+        title
+      }),
+    );
+  }, [dispatch, page, perPage, title]);
 
   return (
     <>
       {products?.data.map((product, index) => (
-        <article key={product.id} className="flex h-full w-full max-w-xs flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+        <article
+          key={product.id}
+          className="flex h-full w-full max-w-xs flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+        >
           <Link href={`/store/${product.id}`}>
             <div className="relative aspect-square w-full bg-white p-4">
               <Image

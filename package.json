@@ -10,6 +10,8 @@
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.15.0",
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.120.0",
     "json-server": "^1.0.0-beta.15",
     "next": "16.4.2",
     "react": "19.3.0",

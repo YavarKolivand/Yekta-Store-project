@@ -12,7 +12,7 @@ function AuthButtons({className,onNavigate}: AuthButtonsType) {
       <Link
         href="/auth/login"
         onClick={onNavigate}
-        className="flex flex-1 items-center w-1/2 rounded-r-xl justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 text-sm text-indigo-600 transition hover:bg-indigo-500/10"
+        className="flex flex-1 bg-sky-50 items-center w-1/2 rounded-r-xl justify-center gap-1.5 whitespace-nowrap px-2 py-1.5 text-sm text-sky-600 transition hover:bg-sky-500/10"
       >
         <HiOutlineUser className="text-lg" />
         ورود
@@ -20,7 +20,7 @@ function AuthButtons({className,onNavigate}: AuthButtonsType) {
       <Link
         href="/auth/register"
         onClick={onNavigate}
-        className="flex flex-1 items-center w-1/2 rounded-l-xl justify-center whitespace-nowrap bg-indigo-600 px-2 py-1.5 text-sm font-bold text-white shadow-md shadow-indigo-600/20 transition hover:bg-indigo-700"
+        className="flex flex-1 items-center w-1/2 rounded-l-xl justify-center whitespace-nowrap bg-sky-600 px-2 py-1.5 text-sm font-bold text-white shadow-md shadow-sky-600/20 transition hover:bg-sky-700"
       >
         ثبت‌نام
       </Link>

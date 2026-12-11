@@ -8,6 +8,18 @@ interface ProductType {
   qty: number;
 }
 
+interface ProductsFetchParams {
+  page: number;
+  perPage: number;
+  title: string
+}
+
+interface ProductState {
+  value: PaginationType | null;
+  loading: boolean;
+  error: string | null;
+}
+
 interface PaginationType {
   first: number | null;
   prev: number | null;
@@ -51,4 +63,4 @@ export const navLinks = [
 ];
 
 
-export type { ProductType, ParamsType, Discount, DiscountState, PaginationType };
+export type { ProductType, ParamsType, Discount, DiscountState, PaginationType, ProductsFetchParams, ProductState };

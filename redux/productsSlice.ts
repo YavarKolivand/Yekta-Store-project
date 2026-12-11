@@ -1,17 +1,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "@/redux/store";
-import type { PaginationType } from "@/types/productTypes";
+import type { PaginationType, ProductsFetchParams, ProductState } from "@/types/productTypes";
 
-interface ProductsFetchParams {
-  page: number;
-  perPage: number;
-}
-
-export interface ProductState {
-  value: PaginationType | null;
-  loading: boolean;
-  error: string | null;
-}
 
 const initialState: ProductState = {
   value: null,
@@ -19,15 +9,26 @@ const initialState: ProductState = {
   error: null,
 };
 
+
 export const productsFetch = createAsyncThunk<
   PaginationType,
   ProductsFetchParams
 >(
   "products/productsFetch",
-  async ({ page, perPage }) => {
+  async ({ page, perPage, title }) => {
+    const params = new URLSearchParams();
+
+    params.set("_page", String(page));
+    params.set("_per_page", String(perPage));
+
+    if (title.trim()) {
+      params.set("title:contains", title.trim());
+    }
+
     const res = await fetch(
-      `http://localhost:3001/products?_page=${page}&_per_page=${perPage}`,{
-        cache:"no-store"
+      `http://localhost:3001/products?${params.toString()}`,
+      {
+        cache: "no-store",
       }
     );
 
@@ -38,6 +39,7 @@ export const productsFetch = createAsyncThunk<
     return await res.json();
   }
 );
+
 
 export const productSlice = createSlice({
   name: "products",
