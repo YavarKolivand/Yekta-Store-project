@@ -18,33 +18,6 @@ const moneyFmt = new Intl.NumberFormat("fa-IR", {
 const fa = (n: number) => numberFmt.format(n);
 const faMoney = (n: number) => moneyFmt.format(n);
 
-/* ───────────── مراحل خرید ───────────── */
-
-// const STEPS = ["سبد خرید", "اطلاعات ارسال", "پرداخت"];
-
-// const CheckoutSteps = memo(function CheckoutSteps() {
-//   return (
-//     <ol className="mb-6 flex items-center gap-2 text-xs sm:text-sm" aria-label="مراحل خرید">
-//       {STEPS.map((label, i) => {
-//         const active = i === 0;
-//         return (
-//           <li key={label} className="flex items-center gap-2">
-//             <span
-//               className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${
-//                 active ? "bg-sky-500 text-white" : "bg-slate-200 text-slate-500"
-//               }`}
-//             >
-//               {fa(i + 1)}
-//             </span>
-//             <span className={active ? "font-bold text-sky-700" : "text-slate-400"}>{label}</span>
-//             {i < STEPS.length - 1 && <span className="mx-1 h-px w-6 bg-slate-300 sm:w-10" />}
-//           </li>
-//         );
-//       })}
-//     </ol>
-//   );
-// });
-
 
 function ShoppingCart() {
   const { cart } = useAppSelector((state) => state.cart);
@@ -143,7 +116,7 @@ function ShoppingCart() {
                       </span>
                     </div>
                     <span className="font-semibold text-green-800 text-xs mt-2">
-                      سود شما از خرید:{" "}
+                      سود شما از خرید:
                       {faMoney(
                         cart.reduce((totalValue, productValue) => {
                           return (totalValue +=

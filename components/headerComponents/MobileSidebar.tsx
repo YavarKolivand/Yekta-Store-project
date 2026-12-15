@@ -16,7 +16,8 @@ import { navLinks } from "@/types/productTypes";
 
 interface SideBarType {
   IsSidebar: boolean;
-  setShowSideBar: Dispatch<SetStateAction<boolean>>
+  setShowSideBar: Dispatch<SetStateAction<boolean>>;
+  loggedIn: boolean
 }
 
 const mobileLinks = [
@@ -25,7 +26,7 @@ const mobileLinks = [
   { title: "سبد خرید", href: "/cart", icon: HiOutlineShoppingCart },
 ];
 
-function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
+function MobileSidebar({IsSidebar, setShowSideBar, loggedIn}: SideBarType) {
   const pathName = usePathname();
   const { cart } = useAppSelector((state) => state.cart);
 
@@ -33,7 +34,7 @@ function MobileSidebar({IsSidebar, setShowSideBar}: SideBarType) {
   const isActive = (href: string) =>
     href === "/" ? pathName === "/" : pathName.startsWith(href);
 
-  const isLoggedIn = false;
+  const isLoggedIn = loggedIn;
 
   return (
     <>

@@ -6,7 +6,9 @@ interface AuthButtonsType{
   onNavigate?: () => void;
 }
 
-function AuthButtons({className,onNavigate}: AuthButtonsType) {
+function AuthButtons({className, onNavigate}: AuthButtonsType) {
+
+
   return (
     <div className={`items-center ${className} border border-gray-400 rounded-xl`}>
       <Link

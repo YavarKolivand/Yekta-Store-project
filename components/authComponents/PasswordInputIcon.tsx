@@ -15,6 +15,8 @@ function PasswordInput({ className = "", ...props }: PasswordInputProps) {
         {...props}
         type={visible ? "text" : "password"}
         className={`${className} pe-12 [&::-ms-reveal]:hidden`}
+        required
+        minLength={8}
       />
       <button
         type="button"

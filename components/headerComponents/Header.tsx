@@ -11,9 +11,20 @@ import AuthButtons from "../authComponents/AuthButtons";
 import MobileSidebar from "./MobileSidebar";
 import { navLinks } from "@/types/productTypes";
 import SearchBox from "./SearchBox";
+import { LiaUserCircle } from "react-icons/lia";
+import ProfileModal from "./ProfileModal";
 
-function Header() {
+interface HeaderProps {
+  user: {
+    id: string;
+    email?: string;
+    fullName: string;
+  } | null;
+}
+
+function Header({ user }: HeaderProps) {
   const [isToggle, setIsToggle] = useState<boolean>(false);
+  const [showProfile, setShowProfile] = useState(false);
   const pathName = usePathname();
   const { cart } = useAppSelector((state) => state.cart);
 
@@ -21,8 +32,11 @@ function Header() {
     setIsToggle(true);
   };
 
-  // TODO: بعداً این مقدار رو از سیستم احراز هویت خودم میگیرم
-  const isLoggedIn = false;
+  const handleProfile = () => {
+    setShowProfile((prev) => !prev);
+  };
+
+  const isLoggedIn = user ? true : false;
 
   const isActive = (href: string) =>
     href === "/" ? pathName === "/" : pathName.startsWith(href);
@@ -93,7 +107,7 @@ function Header() {
             <Link
               href="/cart"
               aria-label="سبد خرید"
-              className="relative flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/5 hover:text-sky-600"
+              className="relative hidden sm:flex h-10 w-10 items-center justify-center rounded-full text-slate-600 transition hover:bg-slate-900/5 hover:text-sky-600"
             >
               <HiOutlineShoppingCart className="text-2xl" />
               {cart.length > 0 && (
@@ -103,7 +117,24 @@ function Header() {
               )}
             </Link>
 
-            {!isLoggedIn && <AuthButtons className="hidden sm:flex" />}
+            {!isLoggedIn ? (
+              <AuthButtons className="hidden sm:flex" />
+            ) : (
+              <div className="relative">
+                <button
+                  type="button"
+                  onClick={handleProfile}
+                  aria-label="نمایش پروفایل"
+                  aria-expanded={showProfile}
+                  className="rounded-full transition hover:bg-sky-100"
+                >
+                  <LiaUserCircle className="text-4xl cursor-pointer text-slate-600 hover:text-sky-600" />
+                </button>
+                {showProfile && user && (
+                  <ProfileModal user={user} setShowProfile={setShowProfile} />
+                )}
+              </div>
+            )}
 
             <button
               type="button"
@@ -129,7 +160,11 @@ function Header() {
       />
 
       {/* سایدبار موبایل */}
-      <MobileSidebar IsSidebar={isToggle} setShowSideBar={setIsToggle} />
+      <MobileSidebar
+        loggedIn={isLoggedIn}
+        IsSidebar={isToggle}
+        setShowSideBar={setIsToggle}
+      />
     </>
   );
 }
