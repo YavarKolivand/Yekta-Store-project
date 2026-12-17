@@ -54,12 +54,6 @@ function DiscountBox() {
             اعمال
           </button>
         </form>
-
-        {/* {error && (
-            <p role="alert" className="mt-2 text-xs font-medium text-rose-500">
-              {error}
-            </p>
-          )} */}
       </div>
     </>
   );

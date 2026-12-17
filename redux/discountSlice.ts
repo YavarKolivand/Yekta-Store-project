@@ -1,10 +1,7 @@
-import {
-  createAsyncThunk,
-  createSlice,
-} from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import type { RootState } from "@/redux/store";
 import { Discount, DiscountState } from "@/types/productTypes";
-
+import api from "@/services/api";
 
 const initialState: DiscountState = {
   percentage: 0,
@@ -16,12 +13,13 @@ const initialState: DiscountState = {
 export const discountsFetch = createAsyncThunk<Discount[]>(
   "discount/discountsFetch",
   async () => {
-    const res = await fetch("http://localhost:3001/discounts");
-    if (!res.ok) {
-      throw new Error("Failed to fetch products!");
+    try {
+      const { data } = await api.get("/discounts"); 
+      return await data;
+      
+    } catch (error) {
+      throw new Error("Faild to fetch discounts");
     }
-
-    return await res.json();
   },
 );
 
@@ -30,9 +28,9 @@ export const discountSlice = createSlice({
 
   initialState,
   reducers: {
-    addPercentage: (state, action)=>{
+    addPercentage: (state, action) => {
       state.percentage = action.payload;
-    }
+    },
   },
 
   extraReducers: (builder) => {

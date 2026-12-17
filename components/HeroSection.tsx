@@ -5,7 +5,6 @@ function HeroSection() {
   return (
     <section className="relative mx-auto mt-6 w-full max-w-7xl overflow-hidden rounded-3xl bg-linear-to-l from-sky-100 via-white to-blue-50 px-6 py-12 sm:px-10 lg:px-16 lg:py-16">
 
-      {/* Background Effects */}
       <div className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-sky-300/30 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-24 left-0 h-72 w-72 rounded-full bg-blue-300/20 blur-3xl" />
 

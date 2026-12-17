@@ -11,7 +11,7 @@ interface ProductType {
 interface ProductsFetchParams {
   page: number;
   perPage: number;
-  title: string
+  title?: string
 }
 
 interface ProductState {
