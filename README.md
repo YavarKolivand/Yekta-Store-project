@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛍️ Yekta Store | فروشگاه یکتا
 
-## Getting Started
+### Modern Persian E-Commerce Platform
 
-First, run the development server:
+Yekta Store is a modern Persian online shopping application built with **Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Axios, and Supabase**.
+
+The project provides a responsive, fully Persian (RTL) shopping experience with product discovery, cart management, discount codes, and user authentication.
+
+## ✨ Features
+
+### 🛒 Shopping & Products
+- Modern and fully responsive UI for desktop, tablet, and mobile.
+- Fully Persian interface with RTL layout.
+- Product listing and product detail pages.
+- Product search with URL query parameters.
+- Dynamic pagination and page navigation.
+- API-based product data fetching.
+
+### 🛍️ Shopping Cart & Discounts
+- Global state management using Redux Toolkit.
+- Add and remove products from the shopping cart.
+- Update product quantities.
+- Automatic subtotal and price calculations.
+- Discount code implementation with percentage-based discounts.
+- API integration for retrieving discount codes.
+
+### 🔐 Authentication
+- User registration and login using Supabase Auth.
+- Supabase SSR integration for server-side authentication.
+- HTTP-only cookie-based session management.
+- Next.js Proxy for authentication session handling.
+- User profile information and authentication state management.
+- PostgreSQL database integration and RLS policies.
+
+### ⚡ Architecture & Performance
+- Next.js App Router.
+- React Server Components and Client Components.
+- TypeScript for type safety.
+- Reusable and modular React components.
+- Axios instance for centralized API communication.
+- Redux Toolkit Async Thunks for asynchronous operations.
+- Modern and maintainable project structure.
+
+## 🧰 Tech Stack
+
+| Technology | Usage |
+|---|---|
+| Next.js 16 | Application framework |
+| React | UI development |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling and responsive design |
+| Redux Toolkit | State management |
+| Axios | API requests |
+| Supabase | Authentication and database |
+| PostgreSQL | Database |
+| Supabase SSR | Server-side authentication |
+| ESLint | Code quality |
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YavarKolivand/Yekta-Store-project.git
+cd Yekta-Store-project
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the project root:
+
+```env
+NEXT_PUBLIC_SUPABASE_URL=https://rqrjxvwkgkfwioiwqyls.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_u0E1GeF5Zh_InUkcnIFyuw_FHFfCUQb
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
+
+### 4. Run the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to view the application.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 5. Production build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm run start
+```
 
-## Learn More
+## 🌐 Localization & Design
 
-To learn more about Next.js, take a look at the following resources:
+- **Language:** Persian (Farsi)
+- **Layout:** RTL (Right-to-Left)
+- **Design:** Modern, minimal, and user-friendly
+- **Responsive:** Desktop, Tablet, and Mobile
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 👨‍💻 Developer
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Yavar Kolivand**
 
-## Deploy on Vercel
+GitHub: [YavarKolivand](https://github.com/YavarKolivand)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**Repository:** [Yekta Store](https://github.com/YavarKolivand/Yekta-Store-project)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+*Built with ❤️ using Next.js and TypeScript.*
